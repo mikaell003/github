@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitSacco &amp; GitPlot — your GitHub, Kenyan-rated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14110f;
+    --ink-raised: #1e1a16;
+    --pink: #ff2d78;
+    --orange: #ff8c1a;
+    --yellow: #f2c14e;
+    --green: #5da33b;
+    --blue: #2d9cff;
+    --text: #f2ede4;
+    --text-dim: #9a938a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+  }
+
+  .display {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .mono {
+    font-family: 'Space Mono', monospace;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px;
+    border-bottom: 2px solid var(--ink-raised);
+  }
+
+  nav .wordmark {
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.03em;
+  }
+  nav .wordmark span { color: var(--yellow); }
+  nav .wordmark span.plot { color: var(--green); }
+
+  .hero {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 64px 32px 40px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    margin: 0 0 16px;
+    line-height: 1.05;
+  }
+  .hero h1 .accent { color: var(--pink); }
+
+  .hero p.sub {
+    color: var(--text-dim);
+    font-size: 17px;
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+
+  /* Matatu destination board */
+  .route-board {
+    max-width: 520px;
+    margin: 0 auto 48px;
+    background: #0a0908;
+    border: 3px solid var(--yellow);
+    border-radius: 6px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 0 24px rgba(242, 193, 78, 0.15);
+  }
+
+  .route-board label {
+    font-family: 'Space Mono', monospace;
+    color: var(--yellow);
+    font-size: 13px;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  .route-board input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 2px dashed rgba(242, 193, 78, 0.4);
+    color: var(--yellow);
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    padding: 6px 4px;
+    outline: none;
+    min-width: 0;
+  }
+  .route-board input::placeholder { color: rgba(242, 193, 78, 0.35); }
+
+  .route-board button {
+    background: var(--pink);
+    color: #14110f;
+    border: none;
+    font-family: 'Anton', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    padding: 12px 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .route-board button:hover { background: var(--orange); }
+  .route-board button:active { transform: scale(0.96); }
+
+  .preview {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 24px;
+    min-height: 40px;
+  }
+
+  .preview .card-slot {
+    background: var(--ink-raised);
+    border-radius: 16px;
+    padding: 12px;
+    min-width: 260px;
+  }
+
+  .preview img { display: block; border-radius: 12px; max-width: 100%; }
+
+  .status {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+    min-height: 20px;
+    margin-bottom: 32px;
+  }
+  .status.error { color: var(--pink); }
+
+  section.tool {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 56px 32px;
+    border-top: 2px solid var(--ink-raised);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 720px) {
+    section.tool { grid-template-columns: 1fr; }
+  }
+
+  section.tool .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  section.tool.sacco .eyebrow { color: var(--yellow); }
+  section.tool.plot .eyebrow { color: var(--green); }
+
+  section.tool h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 32px;
+    margin: 0 0 12px;
+    text-transform: uppercase;
+  }
+
+  section.tool p { color: var(--text-dim); margin: 0 0 20px; }
+
+  section.tool ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+  }
+  section.tool ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--ink-raised);
+  }
+
+  .code-block {
+    background: #0a0908;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    overflow-x: auto;
+    position: relative;
+  }
+  .code-block code { color: var(--yellow); }
+  .code-block .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--ink-raised);
+    color: var(--text-dim);
+    border: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .code-block .copy-btn:hover { color: var(--text); }
+
+  footer {
+    text-align: center;
+    padding: 40px 32px 60px;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wordmark">GIT<span>SACCO</span> &amp; GIT<span class="plot">PLOT</span></div>
+  <div class="mono" style="font-size:12px; color:var(--text-dim);">for Kenyan devs</div>
+</nav>
+
+<div class="hero">
+  <h1>Your GitHub,<br>hii ni <span class="accent">Kenyan</span>-rated.</h1>
+  <p class="sub">Type a GitHub username. Get a matatu sacco membership card and a growing shamba, both built live from real commit history — no login required.</p>
+
+  <div class="route-board">
+    <label for="username" class="mono">WAPI UNAENDA? &rarr;</label>
+    <input type="text" id="username" placeholder="github-username" autocomplete="off">
+    <button id="go-btn">GO</button>
+  </div>
+
+  <div class="status mono" id="status"></div>
+
+  <div class="preview" id="preview"></div>
+</div>
+
+<section class="tool sacco">
+  <div>
+    <div class="eyebrow">GITSACCO</div>
+    <h2>Your github, matatu-rated</h2>
+    <p>Every profile gets scored 0–99 across four categories and assigned a real Nairobi route and sacco, deterministically — same username, same route, every time.</p>
+    <ul>
+      <li>Msee wa Msimu — recent commit consistency</li>
+      <li>Utility — language &amp; repo diversity</li>
+      <li>Fare Collection — followers &amp; forks (reach)</li>
+      <li>Roadworthy — stars (code quality proxy)</li>
+    </ul>
+  </div>
+  <div>
+    <p class="mono" style="font-size:12px; color:var(--text-dim); margin-bottom:8px;">DROP IN YOUR README:</p>
+    <div class="code-block">
+      <button class="copy-btn" data-copy="![GitSacco](https://gitkenya.dev/api/gitsacco/YOUR-USERNAME)">COPY</button>
+      <code>![GitSacco](https://gitkenya.dev/api/gitsacco/YOUR-USERNAME)</code>
+    </div>
+  </div>
+</section>
+
+<section class="tool plot">
+  <div>
+    <div class="eyebrow">GITPLOT</div>
+    <h2>Your github, grown</h2>
+    <p>Your real contribution calendar, replanted as a shamba. Bare soil on quiet days, full crop on your biggest push days. Hit a 30-day streak and you earn a harvest badge.</p>
+    <ul>
+      <li>0 commits — bare soil</li>
+      <li>1–3 commits — seedling</li>
+      <li>4–9 commits — growing</li>
+      <li>10+ commits — full harvest</li>
+    </ul>
+  </div>
+  <div>
+    <p class="mono" style="font-size:12px; color:var(--text-dim); margin-bottom:8px;">DROP IN YOUR README:</p>
+    <div class="code-block">
+      <button class="copy-btn" data-copy="![GitPlot](https://gitkenya.dev/api/gitplot/YOUR-USERNAME)">COPY</button>
+      <code>![GitPlot](https://gitkenya.dev/api/gitplot/YOUR-USERNAME)</code>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built for Kenyan developers · powered by the public GitHub API, no auth required to view
+</footer>
+
+<script>
+  const input = document.getElementById('username');
+  const goBtn = document.getElementById('go-btn');
+  const statusEl = document.getElementById('status');
+  const preview = document.getElementById('preview');
+
+  async function generate() {
+    const username = input.value.trim();
+    if (!username) return;
+    statusEl.textContent = 'loading ' + username + '...';
+    statusEl.classList.remove('error');
+    preview.innerHTML = '';
+
+    const saccoUrl = '/api/gitsacco/' + encodeURIComponent(username) + '?t=' + Date.now();
+    const plotUrl = '/api/gitplot/' + encodeURIComponent(username) + '?t=' + Date.now();
+
+    preview.innerHTML = `
+      <div class="card-slot"><img src="${saccoUrl}" alt="GitSacco card for ${username}"></div>
+      <div class="card-slot"><img src="${plotUrl}" alt="GitPlot shamba for ${username}"></div>
+    `;
+    statusEl.textContent = 'showing ' + username;
+  }
+
+  goBtn.addEventListener('click', generate);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') generate(); });
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.dataset.copy);
+      const original = btn.textContent;
+      btn.textContent = 'COPIED';
+      setTimeout(() => { btn.textContent = original; }, 1200);
+    });
+  });
+</script>
+
+</body>
+</html>
